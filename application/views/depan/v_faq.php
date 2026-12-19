@@ -3,7 +3,7 @@ $this->load->view('depan/_banner', array('judul' => t('hal_faq_judul'), 'sub' =>
 ?>
 <div class="halaman dua-kolom">
 	<?php if ( ! $kategori): ?>
-		<div></div><div class="panel kosong"><div aria-hidden="true">❓</div><h3>Belum ada FAQ</h3></div>
+		<div></div><div class="panel kosong"><div aria-hidden="true"><?php echo ikon('tanya'); ?></div><h3>Belum ada FAQ</h3></div>
 	<?php else: ?>
 	<aside class="tumpuk" style="gap:16px">
 		<div class="sisi">

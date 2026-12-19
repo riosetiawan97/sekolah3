@@ -63,7 +63,7 @@ $program = items('program');
 				<?php if ($foto_kepsek): ?>
 					<img src="<?php echo html_escape($foto_kepsek); ?>" alt="<?php echo te('kepsek_nama'); ?>" loading="lazy">
 				<?php else: ?>
-					<div class="ph" style="height:100%;flex-direction:column;gap:8px"><span aria-hidden="true">👨‍💼</span><small>Foto Kepala Sekolah</small></div>
+					<div class="ph" style="height:100%;flex-direction:column;gap:8px"><span aria-hidden="true"><?php echo ikon('guru'); ?></span><small>Foto Kepala Sekolah</small></div>
 				<?php endif; ?>
 			</div>
 			<?php if (t('kepsek_badge_angka') !== ''): ?>
@@ -72,7 +72,7 @@ $program = items('program');
 		</div>
 		<div class="isi-teks">
 			<div class="kepsek-mini">
-				<div class="foto"><?php if ($foto_kepsek): ?><img src="<?php echo html_escape($foto_kepsek); ?>" alt="" loading="lazy"><?php else: ?>👨‍💼<?php endif; ?></div>
+				<div class="foto"><?php if ($foto_kepsek): ?><img src="<?php echo html_escape($foto_kepsek); ?>" alt="" loading="lazy"><?php else: ?><?php echo ikon('guru'); ?><?php endif; ?></div>
 				<div>
 					<div class="label" style="margin-bottom:2px"><?php echo te('kepsek_nama'); ?></div>
 					<div style="color:var(--navy);font-weight:800;font-size:15px"><?php echo te('kepsek_jabatan'); ?></div>
@@ -102,12 +102,12 @@ $program = items('program');
 		</div>
 		<div class="vm-grid">
 			<div class="vm-kartu">
-				<div class="vm-ikon" aria-hidden="true">🎯</div>
+				<div class="vm-ikon" aria-hidden="true"><?php echo ikon('target'); ?></div>
 				<h3>Visi</h3>
 				<p>“<?php echo html_escape(teks_polos($setup->visi)); ?>”</p>
 			</div>
 			<div class="vm-kartu">
-				<div class="vm-ikon" aria-hidden="true">📋</div>
+				<div class="vm-ikon" aria-hidden="true"><?php echo ikon('daftar'); ?></div>
 				<h3>Misi</h3>
 				<ul>
 					<?php foreach (array_slice($misi, 0, 6) as $m): ?><li><?php echo html_escape($m); ?></li><?php endforeach; ?>
@@ -150,16 +150,16 @@ $program = items('program');
 			<?php if (t('event_deskripsi') !== ''): ?><p class="sub"><?php echo te('event_deskripsi'); ?></p><?php endif; ?>
 		</div>
 		<?php if ( ! $agenda): ?>
-			<div class="panel kosong"><div aria-hidden="true">📅</div><h3>Belum ada event terbaru</h3></div>
+			<div class="panel kosong"><div aria-hidden="true"><?php echo ikon('kalender'); ?></div><h3>Belum ada event terbaru</h3></div>
 		<?php endif; ?>
 		<?php foreach ($agenda as $ev): $kat = ! empty($ev->agenda_kategori) ? $ev->agenda_kategori : 'Agenda'; $c = warna_teks($kat); ?>
 		<a class="kartu event" href="<?php echo html_escape($ev->link); ?>">
-			<div class="event-ikon" style="--c:<?php echo $c; ?>"><?php if ($ev->agenda_gambar): ?><img src="<?php echo html_escape(gambar_url($ev->agenda_gambar)); ?>" alt="" loading="lazy"><?php else: ?><span aria-hidden="true">📅</span><?php endif; ?></div>
+			<div class="event-ikon" style="--c:<?php echo $c; ?>"><?php if ($ev->agenda_gambar): ?><img src="<?php echo html_escape(gambar_url($ev->agenda_gambar)); ?>" alt="" loading="lazy"><?php else: ?><span aria-hidden="true"><?php echo ikon('kalender'); ?></span><?php endif; ?></div>
 			<div style="flex:1;min-width:0">
 				<div class="meta">
 					<span class="chip-lembut" style="--c:<?php echo $c; ?>"><?php echo html_escape($kat); ?></span>
-					<?php $tgl = rentang_tgl($ev->agenda_mulai, $ev->agenda_selesai); if ($tgl): ?><span>🗓️ <?php echo $tgl; ?></span><?php endif; ?>
-					<?php if ($ev->agenda_tempat): ?><span>📍 <?php echo html_escape($ev->agenda_tempat); ?></span><?php endif; ?>
+					<?php $tgl = rentang_tgl($ev->agenda_mulai, $ev->agenda_selesai); if ($tgl): ?><span><?php echo ikon('kalender'); ?> <?php echo $tgl; ?></span><?php endif; ?>
+					<?php if ($ev->agenda_tempat): ?><span><?php echo ikon('lokasi'); ?> <?php echo html_escape($ev->agenda_tempat); ?></span><?php endif; ?>
 				</div>
 				<h3><?php echo html_escape($ev->agenda_nama); ?></h3>
 				<p><?php echo ringkas($ev->agenda_deskripsi, 140); ?></p>
@@ -184,7 +184,7 @@ $program = items('program');
 			<?php foreach ($faq as $f): ?>
 			<a class="kartu faq-kartu" href="<?php echo base_url('faq/'.$f->faq_id); ?>">
 				<div class="berita-foto">
-					<?php if ($f->faq_gambar): ?><img src="<?php echo html_escape(gambar_url($f->faq_gambar)); ?>" alt="" loading="lazy"><?php else: ?><div class="ph" style="height:100%"><span aria-hidden="true">❓</span></div><?php endif; ?>
+					<?php if ($f->faq_gambar): ?><img src="<?php echo html_escape(gambar_url($f->faq_gambar)); ?>" alt="" loading="lazy"><?php else: ?><div class="ph" style="height:100%"><span aria-hidden="true"><?php echo ikon('tanya'); ?></span></div><?php endif; ?>
 					<?php if ($f->items): ?><span class="chip" style="background:var(--gold)"><?php echo count($f->items); ?> pertanyaan</span><?php endif; ?>
 				</div>
 				<div class="berita-isi">

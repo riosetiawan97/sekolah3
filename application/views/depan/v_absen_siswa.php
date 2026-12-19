@@ -8,7 +8,7 @@ $hari_ini = $hari[(int) date('w')].', '.tgl_indo(date('Y-m-d'));
 	<div class="panel" style="padding:48px">
 		<?php if ($hasil && empty($hasil['error'])): ?>
 			<div class="sukses" style="padding:16px">
-				<div class="sukses-ikon" aria-hidden="true">✅</div>
+				<div class="sukses-ikon" aria-hidden="true"><?php echo ikon('cek'); ?></div>
 				<h3>Absensi Tercatat!</h3>
 				<p style="margin-bottom:6px">Nama: <strong style="color:var(--navy)"><?php echo html_escape($hasil['nama']); ?></strong></p>
 				<p style="margin-bottom:6px">Kelas: <strong style="color:var(--navy)"><?php echo html_escape($hasil['kelas']); ?></strong></p>
@@ -17,7 +17,7 @@ $hari_ini = $hari[(int) date('w')].', '.tgl_indo(date('Y-m-d'));
 			</div>
 		<?php else: ?>
 			<div class="absen-kepala">
-				<div class="absen-ikon" aria-hidden="true">📋</div>
+				<div class="absen-ikon" aria-hidden="true"><?php echo ikon('daftar'); ?></div>
 				<h2><?php echo te('judul_absen_siswa'); ?></h2>
 				<p><?php echo $hari_ini; ?></p>
 			</div>
@@ -35,7 +35,7 @@ $hari_ini = $hari[(int) date('w')].', '.tgl_indo(date('Y-m-d'));
 					<input class="input" id="a-kelas" name="kelas" maxlength="10" placeholder="Contoh: VII-A" required style="padding:13px 16px;font-size:15px">
 					<?php endif; ?>
 				</div>
-				<button type="submit" class="btn btn-navy btn-blok" style="font-size:16px;box-shadow:0 4px 14px rgba(26,46,90,.3)">Kirim Absensi ✓</button>
+				<button type="submit" class="btn btn-navy btn-blok" style="font-size:16px;box-shadow:0 4px 14px rgba(26,46,90,.3)">Kirim Absensi</button>
 			</form>
 		<?php endif; ?>
 	</div>

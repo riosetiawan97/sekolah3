@@ -11,8 +11,8 @@ $nama_sekolah = ! empty($setup->nama_sekolah) ? $setup->nama_sekolah : 'Sekolah'
 	<?php if ( ! empty($setup->logo)): ?><link rel="icon" href="<?php echo gambar_url($setup->logo); ?>"><?php endif; ?>
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-	<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-	<link rel="stylesheet" href="<?php echo base_url('assets/admin/tema-admin.css?v=3'); ?>">
+	<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;600;700&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="<?php echo base_url('assets/admin/tema-admin.css?v=4'); ?>">
 	<style>:root{--navy:<?php echo te('warna_utama'); ?>;--gold:<?php echo te('warna_aksen'); ?>}*{box-sizing:border-box}body{margin:0}</style>
 </head>
 <body>

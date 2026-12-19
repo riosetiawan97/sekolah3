@@ -4,13 +4,13 @@ $this->load->view('depan/_banner', array('judul' => $album->album_nama, 'sub' =>
 <div class="halaman">
 	<div class="baris-alat">
 		<a class="kembali" href="<?php echo base_url('galeri'); ?>">← Kembali ke Galeri</a>
-		<span>📷 <?php echo $data->num_rows(); ?> foto</span>
+		<span><?php echo ikon('foto'); ?> <?php echo $data->num_rows(); ?> foto</span>
 	</div>
 	<?php if (teks_polos($album->album_deskripsi) !== '' && mb_strlen(teks_polos($album->album_deskripsi)) > 160): ?>
 		<div class="panel konten" style="margin-bottom:24px;padding:28px"><?php echo $album->album_deskripsi; ?></div>
 	<?php endif; ?>
 	<?php if ($data->num_rows() == 0): ?>
-		<div class="panel kosong"><div aria-hidden="true">📷</div><h3>Belum ada foto di album ini</h3></div>
+		<div class="panel kosong"><div aria-hidden="true"><?php echo ikon('foto'); ?></div><h3>Belum ada foto di album ini</h3></div>
 	<?php endif; ?>
 	<div class="foto-grid">
 		<?php foreach ($data->result() as $g): ?>

@@ -10,13 +10,13 @@ $this->load->view('depan/_banner', array('judul' => t('hal_visimisi_judul'), 'su
 			<div class="visi-grid">
 				<div class="about-foto"><?php if ($foto): ?><img src="<?php echo html_escape($foto); ?>" alt=""><?php else: ?><div class="ph" style="height:100%"><small>Foto Sekolah</small></div><?php endif; ?></div>
 				<div>
-					<div class="pil pil-emas"><span aria-hidden="true">🎯</span> <?php echo te('judul_visi'); ?></div>
+					<div class="pil pil-emas"><span aria-hidden="true"><?php echo ikon('target'); ?></span> <?php echo te('judul_visi'); ?></div>
 					<blockquote class="kutipan">“<?php echo html_escape(teks_polos($setup->visi)); ?>”</blockquote>
 				</div>
 			</div>
 		</section>
 		<section class="panel">
-			<div class="pil pil-navy" style="margin-bottom:24px"><span aria-hidden="true">📋</span> <?php echo te('judul_misi'); ?></div>
+			<div class="pil pil-navy" style="margin-bottom:24px"><span aria-hidden="true"><?php echo ikon('daftar'); ?></span> <?php echo te('judul_misi'); ?></div>
 			<ol class="misi">
 				<?php foreach ($misi as $m): ?><li><?php echo html_escape($m); ?></li><?php endforeach; ?>
 			</ol>

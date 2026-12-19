@@ -15,7 +15,7 @@ $this->load->view('depan/_banner', array('judul' => t('hal_blog_judul'), 'sub' =
 		</nav>
 
 		<?php if ($data->num_rows() == 0): ?>
-			<div class="panel kosong"><div aria-hidden="true">📰</div><h3>Belum ada artikel</h3><p>Coba kategori atau kata kunci lain.</p></div>
+			<div class="panel kosong"><div aria-hidden="true"><?php echo ikon('koran'); ?></div><h3>Belum ada artikel</h3><p>Coba kategori atau kata kunci lain.</p></div>
 		<?php endif; ?>
 
 		<?php foreach ($data->result() as $post): ?>

@@ -9,7 +9,8 @@
   --gray: #6a7589;
   --text: #1a2035;
   --border: #e8ebf5;
-  --font: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font: 'Source Sans 3', system-ui, sans-serif;
+  --font-judul: 'Lexend', system-ui, sans-serif;
   --navy-deep: color-mix(in srgb, var(--navy) 80%, #000);
   --navy-soft: color-mix(in srgb, var(--navy) 85%, #fff);
   --navy-tipis: color-mix(in srgb, var(--navy) 8%, #fff);
@@ -159,3 +160,39 @@ table.dataTable thead .sorting_desc::after { content: '▼'; color: var(--gold);
 .modal-body .form-group > [class*="col-sm-"], .modal-body .form-group > .control-label { width: 100%; max-width: 100%; flex: 0 0 100%; padding-left: 0; padding-right: 0; }
 .modal-body .form-group .control-label { display: block; margin-bottom: 6px; }
 .modal-body .input-group, .modal-body .input-group .form-control { width: 100%; }
+
+/* ── Sistem desain v4 (ui-ux-pro-max): sama dengan halaman publik ── */
+:root { --gold-teks: color-mix(in srgb, var(--gold) 62%, #000); --radius: 14px; --transisi: .2s cubic-bezier(.2,.7,.3,1); }
+body { font-size: 15px !important; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+h1, h2, h3, h4, h5, .card-title, .page-title h1, .brand-nama, .modal-title { font-family: var(--font-judul) !important; letter-spacing: -.01em; }
+.card { border-radius: var(--radius) !important; border: 1px solid var(--border) !important; box-shadow: 0 1px 2px rgba(16,24,40,.05), 0 6px 18px rgba(16,24,40,.06) !important; }
+.table { font-size: 15px; }
+.table thead th { font-size: 13px !important; letter-spacing: .04em; text-transform: uppercase; color: var(--gray) !important; font-weight: 700 !important; }
+.table tbody tr { transition: background-color var(--transisi); }
+.table tbody tr:hover { background: var(--navy-tipis); }
+.form-label, label { font-weight: 600; color: var(--text); }
+.form-control, .form-select { font-size: 16px !important; min-height: 44px; border-radius: 10px !important; }
+.form-control:focus, .form-select:focus { border-color: var(--navy) !important; box-shadow: 0 0 0 3px color-mix(in srgb, var(--navy) 18%, transparent) !important; }
+.btn { min-height: 40px; border-radius: 10px !important; font-weight: 600 !important; cursor: pointer; transition: background-color var(--transisi), box-shadow var(--transisi), transform var(--transisi); }
+.btn-icon.btn-sm, .btn-sm.btn-icon { min-width: 36px; min-height: 36px; }
+.btn:active { transform: translateY(1px); }
+a:hover { color: var(--gold-teks); }
+:focus-visible { outline: 3px solid var(--gold) !important; outline-offset: 2px; }
+.aside-dark .menu .menu-item .menu-link { min-height: 44px; }
+.aside-dark .menu .menu-item .menu-link .menu-title { font-size: 15px; }
+.aside-logo .brand-nama small { font-size: 11px; }
+@media (max-width: 991.98px) {
+  .card-header { flex-wrap: wrap; gap: 8px; }
+  .table-responsive, .dataTables_wrapper { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; } }
+/* Kartu emas: teks gelap agar kontras ≥ 4.5:1 */
+.card.bg-danger, .card.bg-danger * { color: var(--navy-deep) !important; }
+.card.bg-danger .svg-icon svg [fill]:not(.permanent) { fill: var(--navy-deep) !important; }
+.card.hoverable:hover { transform: translateY(-2px); }
+@media (max-width: 767px) {
+  .nav-tabs, .nav-line-tabs { flex-wrap: nowrap !important; overflow-x: auto; scrollbar-width: none; }
+  .nav-tabs .nav-link, .nav-line-tabs .nav-link { white-space: nowrap; min-height: 44px; display: flex; align-items: center; }
+  .dataTables_filter input { width: 100% !important; margin-left: 0 !important; }
+  .dt-buttons { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+}

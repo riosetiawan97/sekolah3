@@ -11,14 +11,14 @@ $v = function ($k) use ($lama) { return isset($lama[$k]) ? html_escape($lama[$k]
 ?>
 <?php if ($sukses): ?>
 	<div class="sukses">
-		<div class="sukses-ikon" aria-hidden="true">🎉</div>
+		<div class="sukses-ikon" aria-hidden="true"><?php echo ikon('bintang'); ?></div>
 		<h3>Pendaftaran Diterima!</h3>
 		<p>Terima kasih, <strong><?php echo html_escape($sukses); ?></strong>. <?php echo te('ppdb_pesan_sukses'); ?></p>
 		<a class="btn <?php echo $gelap ? 'btn-emas' : 'btn-navy'; ?> btn-kecil" href="<?php echo $kembali === 'beranda' ? base_url('?form=1#formulir') : base_url('pendaftaran'); ?>">Daftar Lagi</a>
 	</div>
 <?php elseif ( ! t_on('ppdb_form_aktif')): ?>
 	<div class="sukses">
-		<div class="sukses-ikon" aria-hidden="true">📌</div>
+		<div class="sukses-ikon" aria-hidden="true"><?php echo ikon('pin'); ?></div>
 		<p><?php echo nl2br(te('ppdb_pesan_tutup')); ?></p>
 		<?php if ( ! empty($CI->m_setup)): $s = $CI->m_setup->get_setup()->row(); if ($s && preg_match('#^https?://#', (string) $s->formpendaftaran)): ?>
 		<a class="btn <?php echo $gelap ? 'btn-emas' : 'btn-navy'; ?> btn-kecil" href="<?php echo html_escape($s->formpendaftaran); ?>" target="_blank" rel="noopener">Buka formulir online</a>

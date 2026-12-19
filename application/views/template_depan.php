@@ -59,8 +59,8 @@ foreach (items('menu') as $m) {
 	<?php if ( ! empty($setup->logo)): ?><link rel="icon" href="<?php echo gambar_url($setup->logo); ?>"><?php endif; ?>
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-	<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-	<link rel="stylesheet" href="<?php echo base_url('assets/depan/depan.css?v=3'); ?>">
+	<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;600;700&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="<?php echo base_url('assets/depan/depan.css?v=4'); ?>">
 	<style>:root{--navy:<?php echo te('warna_utama'); ?>;--gold:<?php echo te('warna_aksen'); ?>}</style>
 </head>
 <body>
@@ -78,16 +78,16 @@ foreach (items('menu') as $m) {
 	<?php if (t_on('topbar_aktif')): ?>
 	<div class="topbar">
 		<span>
-			<?php if ($setup->telepon): ?><a href="tel:<?php echo html_escape(preg_replace('/[^\d+]/', '', $setup->telepon)); ?>">📞 <?php echo html_escape($setup->telepon); ?></a><?php endif; ?>
+			<?php if ($setup->telepon): ?><a href="tel:<?php echo html_escape(preg_replace('/[^\d+]/', '', $setup->telepon)); ?>"><?php echo ikon('telepon'); ?> <?php echo html_escape($setup->telepon); ?></a><?php endif; ?>
 			<?php if ($setup->telepon && $setup->email): ?>&nbsp;|&nbsp;<?php endif; ?>
-			<?php if ($setup->email): ?><a href="mailto:<?php echo html_escape($setup->email); ?>">✉️ <?php echo html_escape($setup->email); ?></a><?php endif; ?>
+			<?php if ($setup->email): ?><a href="mailto:<?php echo html_escape($setup->email); ?>"><?php echo ikon('email'); ?> <?php echo html_escape($setup->email); ?></a><?php endif; ?>
 		</span>
 		<span><?php echo te('jam_operasional'); ?></span>
 	</div>
 	<?php endif; ?>
 	<div class="nav-baris">
 		<a class="logo" href="<?php echo base_url(); ?>" aria-label="<?php echo html_escape($nama_sekolah); ?> - Beranda">
-			<span class="logo-bulat"><?php if ( ! empty($setup->logo)): ?><img src="<?php echo gambar_url($setup->logo); ?>" alt=""><?php else: ?>🏫<?php endif; ?></span>
+			<span class="logo-bulat"><?php if ( ! empty($setup->logo)): ?><img src="<?php echo gambar_url($setup->logo); ?>" alt=""><?php else: ?><?php echo ikon('sekolah'); ?><?php endif; ?></span>
 			<span class="logo-teks"><b><?php echo te('nama_baris1'); ?></b><span><?php echo te('nama_baris2'); ?></span></span>
 		</a>
 		<button class="hamburger" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="menu-utama"><span></span><span></span><span></span></button>
@@ -124,7 +124,7 @@ foreach (items('menu') as $m) {
 		<div class="footer-grid">
 			<div>
 				<a class="logo" href="<?php echo base_url(); ?>" style="margin-bottom:18px">
-					<span class="logo-bulat" style="width:46px;height:46px"><?php if ( ! empty($setup->logo)): ?><img src="<?php echo gambar_url($setup->logo); ?>" alt=""><?php else: ?>🏫<?php endif; ?></span>
+					<span class="logo-bulat" style="width:46px;height:46px"><?php if ( ! empty($setup->logo)): ?><img src="<?php echo gambar_url($setup->logo); ?>" alt=""><?php else: ?><?php echo ikon('sekolah'); ?><?php endif; ?></span>
 					<span class="logo-teks"><b style="font-size:14px"><?php echo te('nama_baris1'); ?></b><span style="font-size:12px"><?php echo te('nama_baris2'); ?></span></span>
 				</a>
 				<p><?php echo te('footer_deskripsi'); ?></p>
@@ -150,8 +150,8 @@ foreach (items('menu') as $m) {
 					<li><a href="<?php echo base_url('pendaftaran'); ?>"><i style="background:#e53e3e"><?php echo ikon('dokumen'); ?></i>Admission</a></li>
 					<?php if ($wa): ?><li><a href="<?php echo html_escape($wa); ?>" target="_blank" rel="noopener"><i style="background:#25d366"><?php echo ikon('whatsapp'); ?></i>WhatsApp</a></li><?php endif; ?>
 					<?php if ($ig): ?><li><a href="<?php echo html_escape($ig); ?>" target="_blank" rel="noopener"><i style="background:#e1306c"><?php echo ikon('instagram'); ?></i>Instagram</a></li><?php endif; ?>
-					<?php if ($setup->telepon): ?><li>📞 <?php echo html_escape($setup->telepon); ?></li><?php endif; ?>
-					<?php if ($setup->email): ?><li>✉️ <?php echo html_escape($setup->email); ?></li><?php endif; ?>
+					<?php if ($setup->telepon): ?><li><?php echo ikon('telepon'); ?> <?php echo html_escape($setup->telepon); ?></li><?php endif; ?>
+					<?php if ($setup->email): ?><li><?php echo ikon('email'); ?> <?php echo html_escape($setup->email); ?></li><?php endif; ?>
 				</ul>
 			</div>
 		</div>

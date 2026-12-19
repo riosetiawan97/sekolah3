@@ -8,10 +8,10 @@ $status = $this->session->flashdata('komentar');
 <div class="halaman dua-kolom-kanan">
 	<article class="panel">
 		<div class="meta" style="font-size:13px;margin-bottom:20px">
-			<span>📅 <?php echo tgl_indo($post->tulisan_tanggal); ?></span>
-			<?php if ($post->tulisan_author): ?><span>✍️ <?php echo html_escape($post->tulisan_author); ?></span><?php endif; ?>
+			<span><?php echo ikon('kalender'); ?> <?php echo tgl_indo($post->tulisan_tanggal); ?></span>
+			<?php if ($post->tulisan_author): ?><span><?php echo ikon('pena'); ?> <?php echo html_escape($post->tulisan_author); ?></span><?php endif; ?>
 			<?php if ($post->tulisan_kategori_nama): ?><a class="chip-lembut" style="--c:<?php echo warna_teks($post->tulisan_kategori_nama); ?>" href="<?php echo base_url('blog/kategori/'.$post->tulisan_kategori_id); ?>"><?php echo html_escape($post->tulisan_kategori_nama); ?></a><?php endif; ?>
-			<span>👁 <?php echo (int) $post->tulisan_views + 1; ?>x dibaca</span>
+			<span><?php echo ikon('mata'); ?> <?php echo (int) $post->tulisan_views + 1; ?>x dibaca</span>
 		</div>
 		<h1 class="detail-judul"><?php echo html_escape($post->tulisan_judul); ?></h1>
 		<?php if ($post->tulisan_gambar): ?><div class="detail-gambar"><img src="<?php echo html_escape(gambar_url($post->tulisan_gambar)); ?>" alt=""></div><?php endif; ?>
@@ -40,7 +40,7 @@ $status = $this->session->flashdata('komentar');
 			<?php endforeach; ?>
 
 			<?php if ($status === 'ok'): ?>
-				<div class="pesan pesan-info" role="status">✅ Komentar terkirim! Komentar Anda akan tampil setelah disetujui admin.</div>
+				<div class="pesan pesan-info" role="status">Komentar terkirim! Komentar Anda akan tampil setelah disetujui admin.</div>
 			<?php elseif ($status === 'error'): ?>
 				<div class="pesan pesan-error" role="alert">Isi nama, email yang benar, dan komentar.</div>
 			<?php endif; ?>
